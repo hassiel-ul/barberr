@@ -1,0 +1,10 @@
+{
+  "name": "barberia-el-corte",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema de reservas para Barbería El Corte (Netlify Functions + Netlify Blobs)",
+  "scripts": { "dev": "netlify dev", "test": "node tests/run.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "@netlify/blobs": "^11.1.13" }
+}

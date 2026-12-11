@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171614">
+  <title>Barbería El Corte | Reserva tu cita</title>
+  <meta name="description" content="Reserva tu cita en Barbería El Corte desde el celular: elige servicio, barbero, día y hora. Sin llamadas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barbería El Corte — Reserva tu cita">
+  <meta property="og:description" content="Elige servicio, barbero y horario en menos de un minuto.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171614' stroke='%23b99459' stroke-width='3'/%3E%3Ctext x='32' y='41' font-size='26' text-anchor='middle' fill='%23d3b27c' font-family='serif'%3EEC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json" id="ldjson"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="Barbería El Corte, inicio"><span class="brand-mark">EC</span><span><b id="brandName">EL CORTE</b><small>BARBERÍA</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#barberos">Barberos</a><a href="#contacto">Ubicación</a>
+    <a class="nav-cta" href="#reservar">Reservar cita</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="eyebrow">BARBERÍA · ESTILO · PRECISIÓN</span>
+      <h1>Tu estilo,<br><em>nuestra pasión.</em></h1>
+      <p>Cortes, barba y cuidado personal. Reserva tu espacio en menos de un minuto.</p>
+      <div class="hero-actions"><a class="button button-gold" href="#reservar">Reservar cita</a><a class="text-link" href="#servicios">Conocer servicios <span>→</span></a></div>
+    </div>
+    <div class="hero-note"><span>01</span><span>Un buen corte<br>se nota.</span></div>
+  </section>
+
+  <section class="section services-section" id="servicios">
+    <div class="section-heading"><div><span class="eyebrow dark">LO QUE HACEMOS</span><h2>Servicios</h2></div><p>Toca un servicio para empezar tu reserva.</p></div>
+    <div class="service-grid" id="serviceGrid" aria-live="polite"></div>
+  </section>
+
+  <section class="barbers-section" id="barberos">
+    <div class="section-heading"><div><span class="eyebrow">EL EQUIPO</span><h2>Nuestros barberos</h2></div><p>Profesionales atentos a cada detalle.</p></div>
+    <div class="barber-grid" id="barberGrid"></div>
+  </section>
+
+  <section class="booking-section" id="reservar">
+    <div class="booking-intro">
+      <span class="eyebrow dark">AGENDA TU VISITA</span>
+      <h2>Reserva tu cita.</h2>
+      <p>Cinco pasos cortos. Solo verás horarios realmente libres, y recibirás un enlace para cambiar o cancelar si surge algo.</p>
+      <div class="booking-promise"><span>✓</span> Sin llamadas. Sin esperar respuesta.</div>
+      <div id="myAppts" class="my-appts"></div>
+    </div>
+    <div>
+      <div class="booking-card wizard" id="bookingCard">
+        <ol class="stepper" id="stepper" aria-label="Progreso de la reserva"></ol>
+        <div id="stepBody" class="step-body"></div>
+        <p class="form-message" id="bookingMessage" role="status" aria-live="polite"></p>
+        <div class="wizard-bar" id="wizardBar">
+          <div class="wb-sum" id="wbSum"></div>
+          <div class="wb-actions"><button class="button button-outline" id="btnBack" type="button">Atrás</button><button class="button button-dark" id="btnNext" type="button">Continuar</button></div>
+        </div>
+      </div>
+      <div class="booking-card confirm-card" id="confirmCard" hidden></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contacto">
+    <div><span class="eyebrow dark">VISÍTANOS</span><h2>Ubicación y horario</h2></div>
+    <div class="contact-grid" id="contactGrid"></div>
+  </section>
+
+  <section class="qr-strip">
+    <div><span class="eyebrow">RESERVA FÁCIL</span><h2>Escanea. Elige.<br>Nos vemos pronto.</h2><p>Abre este código con la cámara de tu celular para reservar.</p></div>
+    <div class="qr-box" id="qrBox" aria-label="Código QR de la página de reservas"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="brand footer-brand" href="#inicio"><span class="brand-mark">EC</span><span><b id="footName">EL CORTE</b><small>BARBERÍA</small></span></a>
+  <p>Tu estilo, nuestra pasión.</p>
+  <a class="footer-staff" href="/admin/">Acceso del equipo</a>
+  <span>© <span id="year"></span> Barbería El Corte</span>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/qrcode.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
